@@ -1,8 +1,6 @@
 spring:
   application:
-    name: auth-service  # FIX: Match the ServiceId enum
-  config:
-    import: "banking-platform:" # FIX: This triggers BankingConfigDataResolver
+    name: auth-service
 
   r2dbc:
     url: r2dbc:sqlserver://localhost:1433/maybank_demo_db?encrypt=true&trustServerCertificate=true
@@ -14,10 +12,6 @@ spring:
 server:
   port: 8081
 
-# ONLY Auth-specific properties remain here
 jwt:
-  secret: ${JWT_SECRET:my-super-secret-key-my-super-secret-key-123456}
-  expiration: 3600000
-
-# REMOVED: management, logging.pattern, reactor.context-propagation
-# (These are now inherited from banking-defaults.yml via common-bootstrap)
+  secret: ${JWT_SECRET}
+  expiration: ${JWT_EXPIRATION_MS:3600000}

@@ -15,11 +15,15 @@
 	<dependencies>
 		<dependency>
 			<groupId>com.benjaminwong.portfolio</groupId>
-			<artifactId>common-bootstrap</artifactId>
+			<artifactId>common-observability</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>com.benjaminwong.portfolio</groupId>
-			<artifactId>common-web</artifactId>
+			<artifactId>common-response-webflux</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.benjaminwong.portfolio</groupId>
+			<artifactId>common-webflux</artifactId>
 		</dependency>
 		<dependency>
 			<groupId>com.benjaminwong.portfolio</groupId>
@@ -61,6 +65,16 @@
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-webflux-test</artifactId>
+			<scope>test</scope>
 		</dependency>
 	</dependencies>
 
