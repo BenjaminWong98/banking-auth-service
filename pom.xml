@@ -15,6 +15,10 @@
 	<dependencies>
 		<dependency>
 			<groupId>com.benjaminwong.portfolio</groupId>
+			<artifactId>common-logging</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>com.benjaminwong.portfolio</groupId>
 			<artifactId>common-observability</artifactId>
 		</dependency>
 		<dependency>
