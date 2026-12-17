@@ -2,16 +2,54 @@ spring:
   application:
     name: auth-service
 
+  # Spring Cloud Config Client - fetch config from Config Server
+  config:
+    import: optional:configserver:${CONFIG_SERVER_URI:http://config-server:8888}
+    fail-fast: true
+    retry:
+      initial-interval: 2000
+      max-attempts: 6
+      multiplier: 1.5
+
+  # Spring Cloud Kubernetes Config - fetch ConfigMaps/Secrets
+  cloud:
+    kubernetes:
+      config:
+        enabled: true
+        namespace: ${NAMESPACE:default}
+        sources:
+          - name: auth-service-config
+      secrets:
+        enabled: true
+        namespace: ${NAMESPACE:default}
+        sources:
+          - name: auth-service-secrets
+      discovery:
+        enabled: true
+        namespace: ${NAMESPACE:default}
+        service-labels:
+          app.kubernetes.io/part-of: banking-platform
+
   r2dbc:
-    url: r2dbc:sqlserver://localhost:1433/maybank_demo_db?encrypt=true&trustServerCertificate=true
-    username: app_user
-    password: StrongPass123
+    url: ${R2DBC_URL:r2dbc:sqlserver://localhost:1433/maybank_demo_db?encrypt=true&trustServerCertificate=true}
+    username: ${DB_USERNAME:app_user}
+    password: ${DB_PASSWORD:StrongPass123}
     pool:
       enabled: true
 
 server:
-  port: 8081
+  port: ${SERVER_PORT:8081}
 
 jwt:
-  secret: R8vK2mQ9xL4pN7wT5yH3cF6jB1dG0sA8uE2zM9qW4kX7nP5rC3vJ6hL1tY8bD0f
-  expiration: 3600000
+  secret: ${JWT_SECRET:R8vK2mQ9xL4pN7wT5yH3cF6jB1dG0sA8uE2zM9qW4kX7nP5rC3vJ6hL1tY8bD0f}
+  expiration: ${JWT_EXPIRATION:3600000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+  endpoint:
+    health:
+      probes:
+        enabled: true
